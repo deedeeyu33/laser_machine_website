@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# TypeScript and test artifacts
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# OS and editor files
+.DS_Store
+*.swp
+
+# Local assistant/tool state
+.claude/
+.impeccable/
+
+# Nested generated build/dependency output
+deesan_laser_machine_brochure/polybonda-brochure/node_modules/
+deesan_laser_machine_brochure/polybonda-brochure/dist/
+

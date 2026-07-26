@@ -1,0 +1,50 @@
+COMPARISON OF ADVANTAGES OF
+LASER CLEANING
+Comparison Items Laser Cleaning Chemical Cleaning Mechanical Polishing    Dry Ice Cleaning Ultrasonci Cleaning
+Cleaning method Laser, non-contact type Chemical Cleaning solution, 
+contact type
+Mechanical sandpaper, contact 
+type Dry Ice Cleaning Cleaning solution, contact type
+Workpiece damage No Yes Yes No No
+Cleaning efficiency High Low Low Medium Medium
+Comsumables Energization only Chemical Cleaning solution Sandpaper, grinding wheel, 
+abrasive stone, etc. Dry Ice Specal cleaning solution
+Cleaning effect Excellent of high cleanliness Average, non-uniform Average, non-uniform Excellent, non-uniform Excellent, small cleaning scope
+Precise cleaning Precise and controllable 
+cleaning, high precision Uncontrollable, low precision Uncontrollable, average 
+precision Uncontrollable, low precision Unable to define scope of 
+cleaning
+Safe/environment-
+friendly No pollution Chemical pollution of the 
+environment Pollution of environment No pollution No pollution
+Manual operation Simple operation, hand-held or 
+automatic
+Complicated process and 
+procedures, posing high 
+requirements on operators and 
+requiring pollution prevention 
+measures
+Complicated process and 
+procedures, posing high 
+requirements on operators and 
+requiring pollution prevention 
+measures
+Simple operation, hand-held or 
+automatic
+Simple operation, but manual 
+addition of consumables is 
+required
+Cost input
+High initial investment, no 
+consumables, low maintenance 
+cost
+Low initial investment and 
+extremely high cost for 
+consumables
+High initial investment and high 
+cost for consumables and labor
+Medium initial investment, high 
+cost for consumables
+Low initial investment and 
+extremely high cost for 
+consumables

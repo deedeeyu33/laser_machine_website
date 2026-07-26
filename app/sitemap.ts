@@ -1,0 +1,1 @@
+import type { MetadataRoute } from "next"; import { site } from "@/content/site"; export default function sitemap():MetadataRoute.Sitemap{return["","/privacy","/terms","/warranty","/shipping","/returns","/safety"].map(path=>({url:`${site.canonicalUrl}${path}`,lastModified:new Date(),changeFrequency:path?"yearly":"monthly",priority:path?.7:1}))}

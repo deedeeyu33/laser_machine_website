@@ -1,0 +1,2 @@
+import { notFound } from "next/navigation"; import CheckoutForm from "./CheckoutForm";
+export default function CheckoutPage(){if(process.env.PURCHASE_ENABLED!=="true")notFound();return <main className="policy-page"><a href="/#system">← Back to the system</a><p className="section-kicker">PURCHASE CONFIRMATION</p><h1>Confirm the system fits before payment.</h1><p>Online payment is available only after application, voltage, package, commercial terms, and shipping region are confirmed. Payment is completed through hosted Stripe Checkout.</p><CheckoutForm/></main>}
