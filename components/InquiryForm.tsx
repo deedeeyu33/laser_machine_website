@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { site } from "@/content/site";
 
 export default function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -11,10 +12,17 @@ export default function InquiryForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setStatus("sending"); setMessage(""); setFieldErrors({});
     const form = event.currentTarget; const data = Object.fromEntries(new FormData(form)); data.calculator = calculator.current;
+    const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT;
+    if (!endpoint) {
+      setStatus("error");
+      setMessage("The inquiry service is not configured yet. Please save your entries and contact PolyBonda once a public email is published.");
+      return;
+    }
     try {
-      const response = await fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); const body = await response.json();
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const body = await response.json().catch(() => ({}));
       if (!response.ok) { if (body.fields) { setFieldErrors(body.fields); const first = Object.keys(body.fields)[0]; setTimeout(() => form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus(), 0); } throw new Error(body.error || "We could not send your inquiry."); }
-      setStatus("success"); setMessage("We received your request. Check your email for confirmation."); form.reset();
+      setStatus("success"); setMessage("Your request was submitted successfully."); form.reset();
     } catch (error) { setStatus("error"); setMessage(error instanceof Error ? error.message : "We could not send your inquiry. Your entries are still here—please try again."); }
   }
   const error = (name: string) => fieldErrors[name] && <small id={`error-${name}`} className="field-error">{fieldErrors[name][0]}</small>;
@@ -32,7 +40,7 @@ export default function InquiryForm() {
       <label className="wide">Anything else?<textarea name="message" rows={3} placeholder="Part geometry, frequency, desired outcome…" /></label>
     </div></details>
     <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-    <label className="consent"><input name="consent" type="checkbox" value="true" required /><span>I agree to be contacted about this request. <a href="/privacy">Privacy details</a>.</span></label>
+    <label className="consent"><input name="consent" type="checkbox" value="true" required /><span>I agree to be contacted about this request. <a href={`${site.basePath}/privacy/`}>Privacy details</a>.</span></label>
     <button className="button primary inquiry-submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Show Us Your Application →"}</button>
     {message && <p className={`form-status ${status}`} role="status">{message}</p>}
   </form>;

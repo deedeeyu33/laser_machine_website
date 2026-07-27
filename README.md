@@ -10,24 +10,34 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Then open `http://localhost:3000`. Run `npm run typecheck`, `npm test`, and `npm run build` before deployment.
+Then open `http://localhost:3000/laser_machine_website/`. Run `npm run typecheck`, `npm test`, and `npm run build` before deployment. The production build is a static export written to `out/`.
 
-## Inquiry email
+## GitHub Pages
 
-Set `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, and `RESEND_API_KEY`. The sender must be authorized in Resend. Without these values, the API returns a clear configuration error and retains form entries in the browser.
+Pushes to `main` deploy automatically through `.github/workflows/deploy.yml`. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 
-The endpoint validates all fields server-side, rejects a honeypot, rate-limits by forwarded IP, sends the complete inquiry to the business, sends a customer confirmation, and includes calculator data when supplied. Direct media upload is intentionally unavailable until object storage is configured; customers can submit a shared-file link.
+The public URL is:
+
+```text
+https://deedeeyu33.github.io/laser_machine_website/
+```
+
+The configured `basePath` and `assetPrefix` are `/laser_machine_website`.
+
+## Inquiry form
+
+GitHub Pages cannot run Next.js API Routes. Configure an external form handler such as Formspree, Basin, or a separate serverless function through the repository variable `NEXT_PUBLIC_INQUIRY_ENDPOINT`:
+
+1. Open **Settings → Secrets and variables → Actions → Variables**.
+2. Create `NEXT_PUBLIC_INQUIRY_ENDPOINT`.
+3. Set its value to the HTTPS endpoint that accepts the form JSON.
+4. Re-run the Pages workflow.
+
+Without this variable, the site remains deployable and the form shows a clear configuration message without discarding the visitor's entries.
 
 ## Purchasing
 
-Purchasing is disabled by default in both public and server environment flags. Before enabling it:
-
-1. Confirm and publish price or deposit amount, exact model, voltage options, package contents, lead time, shipping region/policy, cancellation/return terms, and warranty.
-2. Obtain counsel-approved terms and privacy policy.
-3. Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, and `PURCHASE_MODE`.
-4. Review and approve the purchase-confirmation screen, then set server `PURCHASE_ENABLED=true` and public `NEXT_PUBLIC_PURCHASE_ENABLED=true`.
-
-Do not enable the public flag alone. Hosted Stripe Checkout is the only payment path; no card data is collected by this website.
+Online purchasing is intentionally unavailable in the static GitHub Pages build. Stripe Checkout requires a secure server-side endpoint and must not be implemented with secret keys in browser code. Before restoring purchasing on a server-capable host, confirm price, model, voltage, package contents, lead time, shipping, cancellations, returns, warranty, and counsel-approved policies.
 
 ## Media still needed
 
@@ -38,6 +48,3 @@ Do not enable the public flag alone. Hosted Stripe Checkout is the only payment 
 - Final datasheet and verified standard/optional package imagery
 
 Current source-manual imagery is low resolution and labeled accordingly in the UI.
-# laser_machine_website
-# laser_machine_website
-# laser_machine_website

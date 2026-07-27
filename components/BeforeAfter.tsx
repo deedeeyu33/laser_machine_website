@@ -2,14 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { site } from "@/content/site";
 
 export default function BeforeAfter() {
   const [position, setPosition] = useState(52);
   return <div className="before-after">
     <div className="comparison-stage">
-      <Image className="before-image" src="/media/mold-before-ai-v1.jpg" alt="Illustrative mold surface before cleaning" fill sizes="(max-width: 900px) 100vw, 70vw" priority={false} />
+      <Image className="before-image" src={`${site.basePath}/media/mold-before-ai-v1.jpg`} alt="Illustrative mold surface before cleaning" fill sizes="(max-width: 900px) 100vw, 70vw" priority={false} />
       <div className="after-layer" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-        <Image src="/media/mold-after-ai-v1.jpg" alt="Illustrative mold surface after cleaning" fill sizes="(max-width: 900px) 100vw, 70vw" />
+        <Image src={`${site.basePath}/media/mold-after-ai-v1.jpg`} alt="Illustrative mold surface after cleaning" fill sizes="(max-width: 900px) 100vw, 70vw" />
       </div>
       <span className="compare-label before-label">BEFORE</span><span className="compare-label after-label">AFTER</span>
       <div className="compare-line" style={{ left: `${position}%` }}><span aria-hidden="true">↔</span></div>

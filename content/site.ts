@@ -1,9 +1,10 @@
 export const site = {
   brand: "PolyBonda",
+  basePath: "/laser_machine_website",
   legalName: null as string | null, // TODO: Confirm legal business name.
-  canonicalUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  canonicalUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://deedeeyu33.github.io/laser_machine_website",
   contactEmail: null as string | null, // TODO: Confirm public contact email.
-  purchaseEnabled: process.env.NEXT_PUBLIC_PURCHASE_ENABLED === "true",
+  purchaseEnabled: false,
   nav: [
     ["Results", "#results"],
     ["Applications", "#applications"],

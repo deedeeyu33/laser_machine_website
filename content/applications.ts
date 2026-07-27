@@ -1,7 +1,9 @@
+import { site } from "./site";
+
 export const applications = [
   {
     title: "Molds & Tooling",
-    image: "/media/application-mold-ai-v1.jpg",
+    image: `${site.basePath}/media/application-mold-ai-v1.jpg`,
     alt: "AI-assisted application visualization of residue on industrial mold tooling",
     removes: "Deposits and qualified production residue",
     material: "Metal molds and tooling — application test required",
@@ -9,7 +11,7 @@ export const applications = [
   },
   {
     title: "Rust, Oxides & Metal Surfaces",
-    image: "/media/application-metal-ai-v1.jpg",
+    image: `${site.basePath}/media/application-metal-ai-v1.jpg`,
     alt: "AI-assisted application visualization of oxidation on a steel shaft",
     removes: "Surface rust and oxides",
     material: "Compatible metal surfaces — application test required",
@@ -17,7 +19,7 @@ export const applications = [
   },
   {
     title: "Coatings, Oil & Production Residue",
-    image: "/media/application-coated-ai-v1.jpg",
+    image: `${site.basePath}/media/application-coated-ai-v1.jpg`,
     alt: "AI-assisted application visualization of coating and oily residue on an industrial component",
     removes: "Paint, qualified coatings, oil, and deposits",
     material: "Compatible metal substrates — application test required",

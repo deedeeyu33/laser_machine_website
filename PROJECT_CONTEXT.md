@@ -68,3 +68,7 @@ On 2026-07-25:
 - A root `.gitignore` protects `.env.local`, dependencies, Next.js output, TypeScript caches, OS files, and nested brochure build artifacts.
 - The installed `gh` executable is not the official GitHub CLI, so repository creation cannot use normal `gh repo create` commands in the current environment.
 - Next step: initialize and commit locally, create/select a GitHub repository, add its remote URL, and push the `main` branch.
+- Remote repository is `deedeeyu33/laser_machine_website`.
+- GitHub Pages static export uses `basePath` `/laser_machine_website`, publishes `out/`, and deploys through the official Pages Actions workflow.
+- Next.js API Routes and Stripe Checkout were removed because GitHub Pages cannot execute server code.
+- Inquiry submission now targets optional `NEXT_PUBLIC_INQUIRY_ENDPOINT`; without an external endpoint, the form shows a configuration message and preserves entries.

@@ -1,4 +1,5 @@
 export type Spec = { label: string; value: string; note?: string };
+import { site } from "./site";
 
 export const product = {
   name: "300 W Laser Cleaning System",
@@ -6,9 +7,9 @@ export const product = {
   positioning:
     "A mobile industrial system for qualified surface-cleaning applications, presented with the operating limits and site requirements buyers need to evaluate fit.",
   images: [
-    { src: "/media/system-machine-ai-v1.jpg", alt: "Alternate-angle concept visualization of the laser cleaning system based on source imagery" },
-    { src: "/media/cleaning-head.jpg", alt: "Laser cleaning head shown in the source manual" },
-    { src: "/media/control-interface.jpg", alt: "Machine control interface shown in the source manual" },
+    { src: `${site.basePath}/media/system-machine-ai-v1.jpg`, alt: "Alternate-angle concept visualization of the laser cleaning system based on source imagery" },
+    { src: `${site.basePath}/media/cleaning-head.jpg`, alt: "Laser cleaning head shown in the source manual" },
+    { src: `${site.basePath}/media/control-interface.jpg`, alt: "Machine control interface shown in the source manual" },
   ],
   specs: [
     { label: "Nominal laser power", value: "300 W", note: "Supplier confirmation pending" },
