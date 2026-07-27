@@ -38,3 +38,4 @@ Do not enable the public flag alone. Hosted Stripe Checkout is the only payment 
 - Final datasheet and verified standard/optional package imagery
 
 Current source-manual imagery is low resolution and labeled accordingly in the UI.
+# laser_machine_website
