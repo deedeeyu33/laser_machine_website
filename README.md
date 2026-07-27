@@ -40,3 +40,4 @@ Do not enable the public flag alone. Hosted Stripe Checkout is the only payment 
 Current source-manual imagery is low resolution and labeled accordingly in the UI.
 # laser_machine_website
 # laser_machine_website
+# laser_machine_website
