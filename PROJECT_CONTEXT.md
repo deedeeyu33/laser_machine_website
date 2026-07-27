@@ -72,3 +72,11 @@ On 2026-07-25:
 - GitHub Pages static export uses `basePath` `/laser_machine_website`, publishes `out/`, and deploys through the official Pages Actions workflow.
 - Next.js API Routes and Stripe Checkout were removed because GitHub Pages cannot execute server code.
 - Inquiry submission now targets optional `NEXT_PUBLIC_INQUIRY_ENDPOINT`; without an external endpoint, the form shows a configuration message and preserves entries.
+
+## Mobile layout pass
+
+- On 2026-07-27, a phone-first override was added at the end of `app/globals.css` for viewports up to 700 px.
+- Desktop composition remains unchanged.
+- Mobile now uses a single-column inquiry flow, compact 4:3 application media, full-width system/support/production sections, thumb-friendly CTAs, a vertically organized calculator, and a two-column legal footer.
+- The process-comparison table retains horizontal scrolling, adds an explicit swipe cue, and keeps the row-heading column sticky.
+- `tests/visual-check.mjs` defaults to the configured GitHub Pages development base path.

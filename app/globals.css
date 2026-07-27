@@ -39,3 +39,112 @@
 @media(max-width:600px){.comparison-stage{aspect-ratio:4/3}.comparison-caption{display:grid;gap:4px}.comparison-caption span{text-align:left}.compare-line span{width:44px;height:44px}}
 @media(min-width:1000px){.results-section .section-heading,.system-section .section-heading,.applications-section .section-heading{max-width:1080px}.results-section .section-heading h2,.system-section .section-heading h2,.applications-section .section-heading h2{white-space:nowrap;font-size:clamp(3rem,4.7vw,4.5rem)}}
 @media(min-width:1000px){.savings-section .section-heading{max-width:1050px}.savings-section .section-heading h2{font-size:clamp(3.2rem,4.5vw,4.2rem);max-width:1000px}.support-section .section-heading{max-width:1000px}}
+
+/* Phone-first layout. Kept last intentionally so desktop-origin rules cannot override it. */
+@media(max-width:700px){
+  html{scroll-padding-top:70px}
+  body{overflow-x:hidden}
+  .nav-wrap{height:64px;padding:0 18px}
+  .site-header nav{top:64px;padding:14px 18px 22px;max-height:calc(100vh - 64px);overflow-y:auto}
+  .site-header nav a{min-height:44px;display:flex;align-items:center}
+  .menu-button{min-width:48px;min-height:42px}
+
+  .section{padding:64px 18px}
+  .hero{display:block;min-height:auto;padding:54px 18px 0;background-size:100% 100%,100% 82px}
+  .hero-copy{padding-bottom:36px}
+  .hero h1{font-size:clamp(3rem,14vw,3.65rem);line-height:.91;letter-spacing:-.055em}
+  .hero-value{font-size:1.08rem;line-height:1.25;margin:24px 0 10px}
+  .hero-description{font-size:.9rem;line-height:1.55}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:25px}
+  .hero .actions .button{min-width:0;padding:11px 8px}
+  .hero .actions .text-link{grid-column:1/-1;min-height:42px;display:grid;place-items:center;margin:0}
+  .hero-machine{min-height:360px;margin:0 -18px;border-left:0;border-right:0}
+  .hero-machine img{object-position:94% center}
+  .inspection-label{top:14px;left:16px;right:16px}
+
+  .section-heading{margin-bottom:34px}
+  .section-heading h2,.value-intro h2{font-size:clamp(2.35rem,11vw,3rem);line-height:.94;letter-spacing:-.05em}
+  .section-heading>p:last-child{font-size:.92rem;line-height:1.55}
+  .section-kicker,.eyebrow,.data-label{margin-bottom:14px}
+
+  .before-after{padding:10px 0}
+  .comparison-stage{aspect-ratio:1/1}
+  .compare-label{top:12px}
+  .before-label{right:12px}.after-label{left:12px}
+  .comparison-caption{padding-top:13px}
+  .proof-note{margin-top:28px;padding:20px 0;gap:10px}
+  .proof-note span{font-size:.86rem}
+  .proof-note a{min-height:42px;display:flex;align-items:center}
+
+  .value-intro{gap:8px}
+  .value-pillars{margin:42px 0}
+  .value-pillars article,.value-pillars article+article{padding:24px 0}
+  .value-pillars h3{margin:10px 0 6px;font-size:1.3rem}
+  .value-pillars p{margin:0;font-size:.88rem}
+  .comparison-wrap{margin-right:-18px;padding-right:18px;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+  .comparison-wrap:before{content:"Swipe horizontally to compare →";display:block;margin:0 0 10px;color:var(--cyan-dark);font-size:.7rem;font-weight:800;letter-spacing:.04em}
+  .comparison-wrap table{min-width:720px;font-size:.75rem}
+  .comparison-wrap th,.comparison-wrap td{padding:12px 10px}
+  .comparison-wrap tbody th{position:sticky;left:0;z-index:2;background:var(--mineral);width:130px}
+  .qualification{font-size:.8rem;padding:14px;margin-top:18px}
+
+  .system-layout{display:block}
+  .main-image{aspect-ratio:4/3}
+  .detail-images{grid-template-columns:1fr 1fr}
+  .detail-image{height:auto;aspect-ratio:1/1}
+  .system-data{padding-top:38px}
+  .system-data h3{font-size:1.75rem;line-height:1.05}
+  .spec-list{margin-top:22px}
+  .spec-list>div{padding:12px 0}
+  .system-data .actions{display:grid;grid-template-columns:1fr;margin-top:24px}
+  .package-grid{gap:24px;margin-top:46px;padding-top:28px}
+  .package-grid>div{border-bottom:1px solid #344144;padding-bottom:18px}
+  .package-grid>div:last-child{border-bottom:0}
+
+  .application-list article,.application-list article.reverse{display:flex;flex-direction:column;min-height:0;padding:0;border-top:1px solid var(--line)}
+  .application-list article.reverse .application-media{order:0}
+  .application-media{min-height:0;aspect-ratio:4/3;margin:0 -18px}
+  .application-copy{padding:30px 0 52px}
+  .application-copy h3{font-size:1.75rem;line-height:1.05;margin:0 0 24px}
+  .application-copy dl>div{grid-template-columns:1fr;gap:3px;padding:10px 0}
+  .application-copy a{min-height:42px;display:flex;align-items:center;margin-top:18px}
+
+  .savings-section .section-heading h2{font-size:clamp(2.25rem,10.5vw,2.85rem)}
+  .calculator-shell{display:block;box-shadow:0 16px 42px rgba(8,13,15,.15)}
+  .calculator-console{padding:19px 14px}
+  .calculator-question{font-size:1.55rem;line-height:1.05}
+  .stepper-grid{display:block}
+  .calc-stepper{display:grid;grid-template-columns:1fr 1.45fr;min-height:92px;padding:14px}
+  .stepper-control output{font-size:3.5rem}
+  .plain-equation{align-items:flex-start}
+  .plain-equation b{width:100%;margin:6px 0 0}
+  .advanced-assumptions>div{grid-template-columns:1fr 1fr}
+  .calculator-results{padding:32px 22px}
+  .hero-result{font-size:4.4rem;margin-bottom:26px}
+
+  .production-proof{display:flex;flex-direction:column;gap:32px}
+  .production-proof h2{font-size:2.55rem;line-height:.94}
+  .production-frame{width:calc(100% + 36px);min-height:300px;margin:0 -18px -64px}
+
+  .support-layout{display:block}
+  .support-list{margin-bottom:38px}
+  .before-operate{padding:24px 20px}
+  .before-operate li{margin-bottom:12px}
+  .faq-list summary{min-height:54px;padding:17px 34px 17px 0}
+
+  .inquiry-section{display:block!important;padding-bottom:54px}
+  .quote-intro{margin-bottom:34px}
+  .quote-intro h2{font-size:3.2rem;line-height:.9;max-width:340px}
+  .inquiry-form{width:100%;padding:26px 18px;box-shadow:none}
+  .fast-form-heading strong{font-size:1.08rem}
+  .form-grid,.primary-fields{display:block}
+  .inquiry-form label{margin-bottom:18px}
+  .primary-fields input{font-size:1rem}
+  .optional-details{margin-top:4px}
+  .inquiry-submit{min-height:56px}
+
+  footer{display:block;padding:38px 18px 28px}
+  footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:24px 0}
+  footer nav a{min-height:42px;display:flex;align-items:center}
+  footer>p{margin-top:24px}
+}
