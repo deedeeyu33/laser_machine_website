@@ -81,3 +81,4 @@ On 2026-07-25:
 - The process-comparison table retains horizontal scrolling, adds an explicit swipe cue, and keeps the row-heading column sticky.
 - `tests/visual-check.mjs` defaults to the configured GitHub Pages development base path.
 - A second mobile information-architecture pass replaces the desktop comparison table with horizontally snapping process cards, converts application sections into one-at-a-time swipe cards, reorders system specifications before imagery, and collapses package details behind native disclosures.
+- Mobile calculator steppers use fixed 44 px minus/plus touch targets and a separate centered number column to prevent controls from colliding at narrow widths.

@@ -114,8 +114,10 @@
   .calculator-console{padding:19px 14px}
   .calculator-question{font-size:1.55rem;line-height:1.05}
   .stepper-grid{display:block}
-  .calc-stepper{display:grid;grid-template-columns:1fr 1.45fr;min-height:92px;padding:14px}
-  .stepper-control output{font-size:3.5rem}
+  .calc-stepper{display:grid;grid-template-columns:minmax(88px,.8fr) minmax(190px,1.65fr);min-height:92px;padding:14px 10px}
+  .stepper-control{width:100%;grid-template-columns:44px minmax(72px,1fr) 44px;gap:2px}
+  .stepper-control button{width:44px;height:44px;padding:0;display:grid;place-items:center;line-height:1}
+  .stepper-control output{display:block;min-width:0;font-size:3.35rem;text-align:center;letter-spacing:-.04em}
   .plain-equation{align-items:flex-start}
   .plain-equation b{width:100%;margin:6px 0 0}
   .advanced-assumptions>div{grid-template-columns:1fr 1fr}
