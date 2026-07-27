@@ -18,6 +18,7 @@ const comparison = [
   ["Process consistency", "Parameter-controlled", "Operator-dependent", "Equipment and operator-dependent", "Concentration and dwell-dependent"],
   ["Complex geometry", "Line-of-sight limits apply", "Access may be difficult", "Can reach some complex areas", "Can wet complex surfaces"],
 ];
+const comparisonProcesses = ["Laser cleaning", "Grinding / scraping", "Abrasive blasting", "Chemical cleaning"];
 
 export default function Home() {
   const productSchema = { "@context": "https://schema.org", "@type": "Product", name: product.name, brand: { "@type": "Brand", name: site.brand }, description: product.positioning };
@@ -54,7 +55,14 @@ export default function Home() {
           <article><span>02</span><h3>Fewer Recurring Consumables</h3><p>Reduce dependence on abrasive media, grinding discs and chemical cleaning supplies where applicable.</p></article>
           <article><span>03</span><h3>Less Disruption to Production</h3><p>Shorten or simplify cleaning work and help return equipment or tooling to production sooner.</p></article>
         </div>
-        <div className="comparison-wrap" tabIndex={0} aria-label="Cleaning process comparison table; scroll horizontally on small screens"><table><caption>Process comparison</caption><thead><tr><th>Dimension</th><th>Laser cleaning</th><th>Grinding / scraping</th><th>Abrasive blasting</th><th>Chemical cleaning</th></tr></thead><tbody>{comparison.map((row) => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th scope="row" key={`${row[0]}-${i}`}>{cell}</th> : <td key={`${row[0]}-${i}`}>{cell}</td>)}</tr>)}</tbody></table></div>
+        <div className="comparison-wrap desktop-comparison" tabIndex={0} aria-label="Cleaning process comparison table"><table><caption>Process comparison</caption><thead><tr><th>Dimension</th><th>Laser cleaning</th><th>Grinding / scraping</th><th>Abrasive blasting</th><th>Chemical cleaning</th></tr></thead><tbody>{comparison.map((row) => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th scope="row" key={`${row[0]}-${i}`}>{cell}</th> : <td key={`${row[0]}-${i}`}>{cell}</td>)}</tr>)}</tbody></table></div>
+        <div className="mobile-comparison mobile-only" aria-label="Cleaning process comparison">
+          <div className="mobile-swipe-heading"><strong>Process comparison</strong><span>Swipe to compare →</span></div>
+          <div className="process-card-track">{comparisonProcesses.map((process, processIndex) => <article className={processIndex === 0 ? "process-card featured" : "process-card"} key={process}>
+            <span className="process-number">0{processIndex + 1}</span><h3>{process}</h3>
+            <dl>{comparison.map((row) => <div key={row[0]}><dt>{row[0]}</dt><dd>{row[processIndex + 1]}</dd></div>)}</dl>
+          </article>)}</div>
+        </div>
         <p className="qualification">Results depend on the base material, contaminant, geometry and correctly configured laser parameters. Application review is recommended before purchase.</p>
       </section>
 
@@ -64,7 +72,12 @@ export default function Home() {
           <div className="system-gallery"><div className="main-image ai-media"><Image src={product.images[0].src} alt={product.images[0].alt} fill sizes="(max-width: 820px) 90vw, 45vw" /></div><div className="detail-images">{product.images.slice(1).map((image) => <div className="detail-image ai-media" key={image.src}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 820px) 45vw, 22vw" loading="lazy" /></div>)}</div></div>
           <div id="specifications" className="system-data"><p className="data-label">CURRENT VERIFIED DATA</p><h3>{product.name}</h3><p className="pending-model">Exact model designation pending supplier confirmation</p><dl className="spec-list">{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}<small>{spec.note}</small></dd></div>)}</dl><div className="actions"><a className="button primary" href="#quote">Request Pricing</a><a className="button secondary" href={`${site.basePath}/downloads/polybonda-laser-cleaning-brochure.pdf`} download>Download Brochure</a></div></div>
         </div>
-        <div className="package-grid"><div><h3>Main applications</h3><ul>{product.applications.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>Standard package</h3><ul>{product.included.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>Optional accessories</h3><p>Accessory list requires supplier confirmation and is intentionally not displayed as fact.</p></div></div>
+        <div className="package-grid desktop-package"><div><h3>Main applications</h3><ul>{product.applications.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>Standard package</h3><ul>{product.included.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>Optional accessories</h3><p>Accessory list requires supplier confirmation and is intentionally not displayed as fact.</p></div></div>
+        <div className="mobile-package mobile-only">
+          <details><summary>Main applications <span>{product.applications.length}</span></summary><ul>{product.applications.map((item) => <li key={item}>{item}</li>)}</ul></details>
+          <details><summary>Standard package <span>{product.included.length}</span></summary><ul>{product.included.map((item) => <li key={item}>{item}</li>)}</ul></details>
+          <details><summary>Optional accessories <span>Pending</span></summary><p>Accessory list requires supplier confirmation and is intentionally not displayed as fact.</p></details>
+        </div>
       </section>
 
       <section id="applications" className="section applications-section"><div className="section-heading"><p className="section-kicker">APPLICATION FIT</p><h2>Start with the surface in front of you.</h2><p>Laser cleaning is an application-specific process. These groups reflect potential uses supported by current documentation; suitability still requires testing.</p></div>

@@ -80,3 +80,4 @@ On 2026-07-25:
 - Mobile now uses a single-column inquiry flow, compact 4:3 application media, full-width system/support/production sections, thumb-friendly CTAs, a vertically organized calculator, and a two-column legal footer.
 - The process-comparison table retains horizontal scrolling, adds an explicit swipe cue, and keeps the row-heading column sticky.
 - `tests/visual-check.mjs` defaults to the configured GitHub Pages development base path.
+- A second mobile information-architecture pass replaces the desktop comparison table with horizontally snapping process cards, converts application sections into one-at-a-time swipe cards, reorders system specifications before imagery, and collapses package details behind native disclosures.
